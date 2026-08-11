@@ -1,0 +1,228 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminals</title>
+    <link rel="stylesheet" href="{% static 'css/terminal.css' %}">
+
+
+    <style>
+        .sub-hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 50vh;
+            background-color: #fff;
+
+        }
+
+        .container {
+            text-align: center;
+            max-height: 50%;
+
+        }
+
+        
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+
+        }
+
+        .tab {
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            color: black;
+            gap: 5px;
+        }
+
+        
+
+
+        h1 {
+            color: #091fae;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        p {
+            color: #333;
+            font-size: 16px;
+        }
+
+
+        
+        .blue-text {
+            color: #0d1440;
+        }
+
+        
+    </style>
+
+</head>
+<body>
+
+     <!-- Top Header Section -->
+   <header>
+        <nav>
+            <div class="left">
+                <ul>
+                    <li><span>Anha&Mukta's Airlines</span></li>
+                </ul>
+            </div>
+            <div class="logo">
+                <img src="{% static 'images/Airplane logo.jpg' %}" alt="Airplane">
+            </div>
+            <div class="right">
+                <ul>
+                    <li><a href="{% url 'index' %}"><span>Home</span></a></li>
+
+                    <ul class="navbar">
+                        <li class="dropdown" onclick="toggleDropdown()">
+                            <span>About Us</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown-content">
+                                <a href="{% url 'aboutus' %}">About AMA</a>
+                                <a href="{% url 'terminal' %}">Terminals</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown() {
+                            document.querySelector('.dropdown').classList.toggle('active');
+                        }
+                    </script>
+
+                    <li><a href="{% url 'flightinfo' %}"><span>Flight Info</span></a></li>
+
+                    <ul class="navbar">
+                        <li class="dropdown1" onclick="toggleDropdown1()">
+                            <span>Airport Guide</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown1-content">
+                                <a href="{% url 'guide' %}">At the airport</a>
+                                <a href="{% url 'travelguide' %}">Traveller Guide</a>
+                                <a href="{% url 'airport' %}">To/from the airport</a>
+                                <a href="{% url 'facility' %}">Facilities & Services</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown1() {
+                            document.querySelector('.dropdown1').classList.toggle('active');
+                        }
+                    </script>
+
+                    <ul class="navbar">
+                        <li class="dropdownA" onclick="toggleDropdownA()">
+                            <span>Experiences</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdownA-content">
+                                <a href="{% url 'shop' %}">Shop</a>
+                                <a href="{% url 'Dine' %}">Dine</a>
+                                <a href="{% url 'Relax' %}">Relax</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdownA() {
+                            document.querySelector('.dropdownA').classList.toggle('active');
+                        }
+                    </script>
+
+                    <li><a href="{% url 'Contact' %}"><span>Contact Us</span></a></li>
+                    <li class="nav-item">
+                        <a class="login-btn" href="{% url 'login' %}">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+<br>
+
+     <!-- Header Section -->
+     <div class="header-container">
+        <h1>Terminals</h1>
+    </div>
+    <br>
+
+    <!-- Main Content -->
+    <div class="container">
+        <h2>Terminal-1, Terminal-2 and Domestic Terminal:</h2>
+        <p>Anha & Mukta Airport comprises three major terminals - Terminal-1, Terminal-2, and the domestic terminal. Terminal-1 and Terminal-2 are specifically designated for international flights and within the same building. Upon arrival, respected passengers proceed through arrival immigration and customs clearance before exiting through the international arrivals concourse hall on the ground floor via canopy-1 and canopy-2. Departing passengers access the international departure concourse hall on the second floor, where they complete their airlines check-in procedures, go through departure immigration, and proceed to board their aircraft. The domestic terminal, located to the left of the international terminals, caters to domestic flights and features a one-story layout where both the arrivals and departures concourse halls are situated on the same floor (Ground Floor).</p>
+        <h2>Terminal 3:</h2>
+        <p>There is ongoing construction of Terminal-3, which is anticipated to become operational in 2024. This project aims to accommodate the increasing passenger traffic, enhance the operational capabilities, and provide modern facilities for a seamless travel experience.</p>
+        <h2>VVIP Terminal:</h2>
+        <p>In addition to the international terminals, there is a VVIP terminal building situated to the right side of Terminal-2. The VVIP terminal is conveniently positioned approximately 200 meters (220 yards) from the main gate, providing exclusive services to VVIP passengers.</p>
+        <h2>Cargo Terminal:</h2>
+        <p>There is a cargo terminal with a current capacity of 200,000 tons per annum. Following the completion of the ongoing renovation and expansion project, the cargo terminal's capacity will be increased to accommodate up to 500,000 tons.</p>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Talk to us from wherever you are</p>
+                <p>📍 P.O Box 24659</p>
+                <p>📌 Doha, Qatar</p>
+                <p>📞 (+974) 4010 6666</p>
+                <p>📧 contact-us@hamadairport.com.qa</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>More Info</h3>
+               <ul>
+                    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+                    <li><a href="{% url 'Privacy_notice' %}">Privacy Notice</a></li>
+                    <li><a href="{% url 'Contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="https://www.facebook.com">📘 Facebook</a></li>
+                    <li><a href="https://www.linkedin.com/">🔗 LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/">📸 Instagram</a></li>
+                    <li><a href="https://x.com/?lang=en&mx=2">✖ Twitter</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>@A&M Tweets</h3>
+                <p>Tweets by @A&M</p>
+                <p>&copy; Copyright 2023 by Anha & Mukta Airlines.com</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

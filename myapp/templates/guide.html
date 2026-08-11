@@ -1,0 +1,187 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>At The Airport</title>
+    <link rel="stylesheet" href="{% static 'css/guide.css' %}">
+
+<body>
+     <!-- Top Header Section -->
+    <header>
+        <nav>
+            <div class="left">
+                <ul>
+                    <li><span>Anha&Mukta's Airlines</span></li>
+                </ul>
+            </div>
+            <div class="logo">
+                <img src="{% static 'images/Airplane logo.jpg' %}" alt="Airplane">
+            </div>
+            <div class="right">
+                <ul>
+                    <li><a href="{% url 'index' %}"><span>Home</span></a></li>
+
+                    <ul class="navbar">
+                        <li class="dropdown" onclick="toggleDropdown()">
+                            <span>About Us</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown-content">
+                                <a href="{% url 'aboutus' %}">About AMA</a>
+                                <a href="{% url 'terminal' %}">Terminals</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown() {
+                            document.querySelector('.dropdown').classList.toggle('active');
+                        }
+                    </script>
+
+                    <li><a href="{% url 'flightinfo' %}"><span>Flight Info</span></a></li>
+
+                    <ul class="navbar">
+                        <li class="dropdown1" onclick="toggleDropdown1()">
+                            <span>Airport Guide</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown1-content">
+                                <a href="{% url 'guide' %}">At the airport</a>
+                                <a href="{% url 'travelguide' %}">Traveller Guide</a>
+                                <a href="{% url 'airport' %}">To/from the airport</a>
+                                <a href="{% url 'facility' %}">Facilities & Services</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown1() {
+                            document.querySelector('.dropdown1').classList.toggle('active');
+                        }
+                    </script>
+
+                    <ul class="navbar">
+                        <li class="dropdownA" onclick="toggleDropdownA()">
+                            <span>Experiences</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdownA-content">
+                                <a href="{% url 'shop' %}">Shop</a>
+                                <a href="{% url 'Dine' %}">Dine</a>
+                                <a href="{% url 'Relax' %}">Relax</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdownA() {
+                            document.querySelector('.dropdownA').classList.toggle('active');
+                        }
+                    </script>
+
+                    <li><a href="{% url 'Contact' %}"><span>Contact Us</span></a></li>
+                    <li class="nav-item">
+                        <a class="login-btn" href="{% url 'login' %}">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <section class="hero">
+        <h1>At The Airport</h1>
+        <p>Where to go, what to expect, and how to make your journey even smoother</p>
+    </section>
+
+    <section class="info-cards">
+        <div class="card">
+            <img src="/static/images/visa.jpg" alt="Visa & Immigration">
+            <h2>Visas & Immigration</h2>
+            <p>Documents & Procedures for Travelling to/from Qatar</p>
+        </div>
+        <div class="card">
+            <img src="/static/images/customs.jpg" alt="Security & Customs">
+            <h2>Security & Customs</h2>
+            <p>Easing your travel experience and understanding local regulations</p>
+        </div>
+        <div class="card">
+            <img src="/static/images/transfers.jpg" alt="Transfers">
+            <h2>Transfers</h2>
+            <p>Easing your travel experience and understanding local regulations</p>
+        </div>
+    </section>
+
+    <section class="info-cards">
+        <div class="card">
+            <img src="/static/images/checkin.jpg" alt="Check In Info">
+            <h2>Check In Info</h2>
+            <p>Where to go and what to do when you're checking-in</p>
+        </div>
+        <div class="card">
+            <img src="/static/images/baggage.jpg" alt="Baggage Claim">
+            <h2>Baggage Claim</h2>
+            <p>Collecting your checked baggage</p>
+        </div>
+        <div class="card">
+            <img src="/static/images/maps.jpg" alt="Maps">
+            <h2>Maps</h2>
+            <p>A guide to key locations around the airport premises</p>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Talk to us from wherever you are</p>
+                <p>📍 P.O Box 24659</p>
+                <p>📌 Doha, Qatar</p>
+                <p>📞 (+974) 4010 6666</p>
+                <p>📧 contact-us@hamadairport.com.qa</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>More Info</h3>
+               <ul>
+                    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+                    <li><a href="{% url 'Privacy_notice' %}">Privacy Notice</a></li>
+                    <li><a href="{% url 'Contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="https://www.facebook.com">📘 Facebook</a></li>
+                    <li><a href="https://www.linkedin.com/">🔗 LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/">📸 Instagram</a></li>
+                    <li><a href="https://x.com/?lang=en&mx=2">✖ Twitter</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>@A&M Tweets</h3>
+                <p>Tweets by @A&M</p>
+                <p>&copy; Copyright 2023 by Anha & Mukta Airlines.com</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

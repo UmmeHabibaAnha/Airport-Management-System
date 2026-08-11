@@ -1,0 +1,211 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Management System - Register</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/register_page.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="good-card">
+            <div class="brand-section">
+                <h1>Create Account</h1>
+                <p>Join us on this amazing journey</p>
+            </div>
+
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <form class="form-section" method="POST" action="{% url 'register' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" class="form-control" name="username" id="username" placeholder=" " required>
+                    <label for="username" class="form-label">
+                        <i class="fas fa-user"></i>
+                        Username
+                    </label>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" name="email" id="email" placeholder=" " required>
+                    <label for="email" class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        Email address
+                    </label>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" name="password1" id="password" placeholder=" " required>
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Password
+                    </label>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" name="password2" id="confirm-password" placeholder=" " required>
+                    <label for="confirm-password" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Confirm Password
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    Register
+                </button>
+                <div class="toggle-section">
+                    <p>Already have an account? <a href="{% url 'login' %}" class="toggle-link">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
+
+{% comment %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Management System - Register</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/register_page.css' %}">
+</head>
+<body>
+    <div class="container">
+        <div class="good-card">
+            <div class="brand-section">
+                <h1>Create Account</h1>
+                <p>Join us on this amazing journey</p>
+            </div>
+
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <!-- ✅ Corrected Register Form -->
+            <form class="form-section" method="POST" action="{% url 'register' %}">
+                {% csrf_token %}
+                <div class="form-group">
+                    <input type="text" class="form-control" name="username" id="username" placeholder=" " required>
+                    <label for="username" class="form-label">
+                        <i class="fas fa-user"></i>
+                        Username
+                    </label>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" name="email" id="email" placeholder=" " required>
+                    <label for="email" class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        Email address
+                    </label>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" name="password" id="password" placeholder=" " required>
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Password
+                    </label>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" name="confirm_password" id="confirm-password" placeholder=" " required>
+                    <label for="confirm-password" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Confirm Password
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    Register
+                </button>
+                <div class="toggle-section">
+                    <p>Already have an account? <a href="{% url 'login' %}" class="toggle-link">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
+
+
+{% comment %} {% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Management system</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/register_page.css' %}">
+    
+</head>
+<body>
+    <div class="container">
+        <div class="good-card">
+            <div class="brand-section">
+                <h1>Create Account</h1>
+                <p>Join us on this amazing journey</p>
+            </div>
+            {% if messages %}
+                <ul class="messages">
+                    {% for message in messages %}
+                        <li class="{{ message.tags }}">{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <!-- Register Form -->
+            <form class="form-section">
+                <div class="form-group">
+                    <input type="text" class="form-control" id="username" placeholder=" " required>
+                    <label for="username" class="form-label">
+                        <i class="fas fa-user"></i>
+                        Username
+                    </label>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-control" id="email" placeholder=" " required>
+                    <label for="email" class="form-label">
+                        <i class="fas fa-envelope"></i>
+                        Email address
+                    </label>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" id="password" placeholder=" " required>
+                    <label for="password" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Password
+                    </label>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" id="confirm-password" placeholder=" " required>
+                    <label for="confirm-password" class="form-label">
+                        <i class="fas fa-lock"></i>
+                        Confirm Password
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    Register
+                </button>
+                <div class="toggle-section">
+                    <p>Already have an account? <a href="login.html" class="toggle-link">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html> {% endcomment %} 

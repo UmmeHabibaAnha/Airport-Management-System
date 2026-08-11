@@ -1,0 +1,518 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airport Management System</title>
+    <link href="https://cdn.replit.com/agent/bootstrap-agent-dark-theme.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        .sub-hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 40vh;
+            background-color: #fff;
+
+        }
+
+        .container {
+            text-align: center;
+            max-height: 50%;
+
+        }
+
+         .search-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            width: 300px;
+            padding: 10px;
+            border-radius: 20px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 16px;
+        } 
+       
+
+        
+
+        .search-button img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 10px;
+
+        }
+
+        .tab {
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            color: black;
+            gap: 5px;
+        }
+
+        .active {
+            color: red;
+        }
+
+        .search-btn {
+            background-color: navy;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .sub-hero1 {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #deecf8;
+            text-align: center;
+
+        }
+
+        .sub-hero1 .container {
+            width: 80%;
+            margin: auto;
+            padding: 50px 0;
+        }
+
+
+        .sub-hero2 {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            text-align: center;
+
+        }
+
+        .sub-hero2 .container {
+            width: 80%;
+            margin: auto;
+            padding: 50px 0;
+        }
+
+        h1 {
+            color: #091fae;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        p {
+            color: #333;
+            font-size: 16px;
+        }
+
+        .sub-hero2 .container p :nth-child(1) {
+            color: rgb(71, 186, 239);
+            font-size: 16px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            width: 400px;
+            text-align: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: auto;
+        }
+
+        .card h3 {
+            color: #0d1440;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 10px 0;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #666;
+
+            padding: 0 15px 20px;
+        }
+
+        .card:hover {
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+            background-color: #f8f9fa;
+            transform: scale(1.05);
+        }
+
+        .blue-text {
+            color: #0d1440;
+        }
+
+        .red-text {
+            color: #9b1030;
+        }
+    </style>
+</head>
+
+<body class="home-page">
+    <header>
+        <nav>
+            <div class="left">
+                <ul>
+                    <li><span>Anha&Mukta's Airlines</span></li>
+                </ul>
+
+            </div>
+            <div class="logo">
+                <img src="/static/images/Airplane_logo-removebg-preview.png" alt="Airplane">
+            </div>
+
+            <div class="right">
+                <ul>
+                    <li><a href="{% url 'index' %}"><span>Home</a></span>
+                    </li>
+
+
+
+                    <ul class="navbar">
+                        <li class="dropdown" onclick="toggleDropdown()">
+                            <span>About Us</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown-content">
+                               <a href="{% url 'aboutus' %}">About AMA</a>
+                               <a href="{% url 'terminal' %}">Terminals</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown() {
+                            document.querySelector('.dropdown').classList.toggle('active');
+                        }
+                    </script>
+                    <li><a href="{% url 'flightinfo' %}"><span>Flight Info</a></span>
+                    </li>
+                    <ul class="navbar">
+                        <li class="dropdown1" onclick="toggleDropdown1()">
+                            <span>Airport Guide</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown1-content">
+                                <a href="{% url 'guide' %}">At the airport</a>
+                                <a href="{% url 'travelguide' %}">Traveller Guide</a>
+                                <a href="{% url 'airport' %}">To/from the airport</a>
+                                <a href="{% url 'facility' %}">Facilities & Services</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown1() {
+                            document.querySelector('.dropdown1').classList.toggle('active');
+                        }
+                    </script>
+
+                    <ul class="navbar">
+                        <li class="dropdownA" onclick="toggleDropdownA()">
+                            <span>Experiences</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdownA-content">
+                                <a href="{% url 'shop' %}">Shop</a>
+                                <a href="{% url 'Dine' %}">Dine</a>
+                                <a href="{% url 'Relax' %}">Relax</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdownA() {
+                            document.querySelector('.dropdownA').classList.toggle('active');
+                        }
+                    </script>
+                    <li><a href="{% url 'Contact' %}"><span>Contact Us</a></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="login-btn" href="{% url 'login' %}">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <section class="hero">
+
+        <div class="hero-content">
+            <p>Private Jets Charters</p>
+            <h1>Save Time & Fly with Comfort</h1>
+            <a href="login.html" class="btn">Get Started</a>
+            <a href="aboutus.html" class="btn secondary">READ MORE</a>
+        </div>
+        <img src="/static/images/Airplane-removebg-preview.png" alt="Airplane" class="airplane">
+
+
+    </section>
+    <section class="sub-hero">
+        <div class="container">
+            <div class="search-box">
+                <input type="text" id="locationInput" placeholder="Enter Origin (e.g., Dhaka)">
+                <input type="text" id="timeInput" placeholder="Enter Time (e.g., 06:25)">
+                
+              </div>
+
+
+            <div class="tabs">
+                <div class="tab arrive active" onclick="setActiveTab(this, 'arrive')">✈ ARRIVE</div>
+                <div class="tab depart" onclick="setActiveTab(this, 'depart')">✈ DEPART</div>
+            </div>
+
+            <button class="search-btn" id="search-btn"onclick="redirectToResults()">SEARCH FLIGHT</button>
+        </div>
+    </section>
+
+    <script>
+        function setActiveTab(selectedTab, type) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            selectedTab.classList.add('active');
+        }
+    
+        function redirectToResults() {
+            let flightCode = document.getElementById("flightInput").value.trim();
+            if (flightCode === "") {
+                alert("Please enter a Flight IATA code!");
+                return;
+            }
+            window.location.href = `results.html?flight=${flightCode}`;
+        }
+        function redirectToAirlineResults() {
+        let airlineName = document.getElementById("airlineInput").value.trim();
+        if (airlineName === "") {
+            alert("Please enter an Airline Name!");
+            return;
+        }
+        window.location.href = `airlines.html?airline=${airlineName}`;
+    }
+    </script>
+    <script>
+        if (!localStorage.getItem('flightData')) {
+            const flights = [
+                {
+                    flightNo: "AA8250",
+                    airline: "American Airlines",
+                    origin: "Dhaka - DAC",
+                    time: "06:25",
+                    terminal: "HIA",
+                    belt: "Belt 6",
+                    status: "All Bags Delivered"
+                },
+                {
+                    flightNo: "AA8169",
+                    airline: "American Airlines",
+                    origin: "Dhaka - DAC",
+                    time: "13:20",
+                    terminal: "HIA",
+                    belt: "Belt 9",
+                    status: "Last Bag"
+                },
+                {
+                    flightNo: "BG325",
+                    airline: "Biman Bangladesh Airlines",
+                    origin: "Dhaka - DAC",
+                    time: "20:30",
+                    terminal: "HIA",
+                    belt: "Belt 2",
+                    status: "On Time"
+                },
+                {
+                    flightNo: "BA6199",
+                    airline: "British Airways",
+                    origin: "Dhaka - DAC",
+                    time: "06:25",
+                    terminal: "HIA",
+                    belt: "Belt 6",
+                    status: "All Bags Delivered"
+                }
+            ];
+
+            localStorage.setItem('flightData', JSON.stringify(flights));
+        }
+    </script>
+
+
+    <script>
+        document.getElementById('search-btn').addEventListener('click', function () {
+            const locationInput = document.getElementById('locationInput').value;
+            const timeInput = document.getElementById('timeInput').value;
+
+            localStorage.setItem('searchLocation', locationInput);
+            localStorage.setItem('searchTime', timeInput);
+
+            window.location.href = {% url 'result' %};
+        });
+    </script>
+
+
+    <section class="sub-hero1">
+        <div class="container">
+            <h1>AIRPORT GUIDE</h1>
+            <p>Whether you're transferring, arriving, or departing from Anha & Mukta's Airport, you can look
+                forward to a smooth and effortless experience.</p>
+
+            <div class="cards">
+                <a href="{% url 'guide' %}">
+                    <div class="card">
+                        <img src="/static/images/At the airport.jpg" alt="At the Airport">
+                        <h3 class="blue-text">AT THE AIRPORT</h3>
+                        <p>Where to go, what to expect, and how to make your journey even smoother.</p>
+                </a>
+            </div>
+
+            <a href="{% url 'travelguide' %}">
+                <div class="card">
+                    <img src="Travellerguide.jpg" alt="Traveller Guide">
+                    <h3 class="red-text">TRAVELLER GUIDE</h3>
+                    <p>Useful information for premium passengers & those with extra needs.</p>
+            </a>
+        </div>
+        <a href="{% url 'airport' %}">
+
+        <div class="card">
+            <img src="/static/images/To from the airport.jpg" alt="Traveller Guide">
+            <h3 class="red-text">TO/FROM THE AIRPORT</h3>
+            <p>Finding Taxis ,buses , car rentals ,parking and more</p>
+        </a>
+
+        </div>
+        <a href="{% url 'facility' %}">
+
+            <div class="card">
+                <img src="/static/images/Facilities-&-Services.jpg" alt="Traveller Guide">
+                <h3 class="red-text">FACILITIES & SERVICES</h3>
+                <p>Everything you need to make your journey more comfortable.</p>
+        </a>
+        </div>
+
+        </div>
+        </div>
+    </section>
+
+
+    <section class="sub-hero2">
+        <div class="container">
+            <h1>Experiences</h1>
+            <p>Whether you're transferring, arriving or departing, Hamad International Airport offers seemingly
+                endless
+                shopping, dining and relaxation.</p>
+
+            <div class="cards">
+                <a href="{% url 'shop' %}">
+                    <div class="card">
+                        <img src="/static/images/shopimage.jpeg" alt="At the shop">
+                        <h3 class="blue-text">Shop</h3>
+                        <p>A world-class Shopping experience.</p>
+                </a>
+            </div>
+
+            <a href="{% url 'login' %}">
+                <div class="card">
+                    <img src="/static/images/Dine_Tile-p0omtm.png" alt="Dine">
+                    <h3 class="red-text">Dine</h3>
+                    <p>A taste of everything for everyone.</p>
+            </a>
+        </div>
+        <a href="{% url 'Relax' %}">
+
+            <div class="card">
+                <img src="/static/images/relax.jpeg" alt="Relax/">
+                <h3 class="red-text">Relax</h3>
+                <p>Haven of Hospitality and Rejuvenation</p>
+        </a>
+
+        </div>
+
+
+
+        </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Talk to us from wherever you are</p>
+                <p>📍 P.O Box 24659</p>
+                <p>📌 Chittagong,Bangladesh</p>
+                <p>📞 (+974) 4010 6666</p>
+                <p>📧 contact-us@amaairport.com.bd</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>More Info</h3>
+                <ul>
+                    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+                    <li><a href="{% url 'Privacy_notice' %}">Privacy Notice</a></li>
+                    <li><a href="{% url 'Contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="https://www.facebook.com">📘 Facebook</a></li>
+                    <li><a href="https://www.linkedin.com/">🔗 LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/">📸 Instagram</a></li>
+                    <li><a href="https://x.com/?lang=en&mx=2">✖ Twitter</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>@A&M Tweets</h3>
+                <p>Tweets by @A&M</p>
+                <p>&copy; Copyright 2023 by Anha & Mukta Airlines.com</p>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

@@ -1,0 +1,262 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Info </title>
+    <link rel="stylesheet" href="{% static 'css/domestic_dep.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+</head>
+<body>
+
+    <!-- Top Header Section -->
+     <!-- Top Header Section -->
+    <header>
+        <nav>
+            <div class="left">
+                <ul>
+                    <li><span>Anha&Mukta's Airlines</span></li>
+                </ul>
+            </div>
+            <div class="logo">
+                <img src="{% static 'images/Airplane logo.jpg' %}" alt="Airplane">
+            </div>
+            <div class="right">
+                <ul>
+                    <li><a href="{% url 'index' %}"><span>Home</span></a></li>
+
+                    <ul class="navbar">
+                        <li class="dropdown" onclick="toggleDropdown()">
+                            <span>About Us</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown-content">
+                                <a href="{% url 'aboutus' %}">About AMA</a>
+                                <a href="{% url 'terminal' %}">Terminals</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown() {
+                            document.querySelector('.dropdown').classList.toggle('active');
+                        }
+                    </script>
+
+                    <li><a href="{% url 'flightinfo' %}"><span>Flight Info</span></a></li>
+
+                    <ul class="navbar">
+                        <li class="dropdown1" onclick="toggleDropdown1()">
+                            <span>Airport Guide</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown1-content">
+                                <a href="{% url 'guide' %}">At the airport</a>
+                                <a href="{% url 'travelguide' %}">Traveller Guide</a>
+                                <a href="{% url 'airport' %}">To/from the airport</a>
+                                <a href="{% url 'facility' %}">Facilities & Services</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown1() {
+                            document.querySelector('.dropdown1').classList.toggle('active');
+                        }
+                    </script>
+
+                    <ul class="navbar">
+                        <li class="dropdownA" onclick="toggleDropdownA()">
+                            <span>Experiences</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdownA-content">
+                                <a href="{% url 'shop' %}">Shop</a>
+                                <a href="{% url 'Dine' %}">Dine</a>
+                                <a href="{% url 'Relax' %}">Relax</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdownA() {
+                            document.querySelector('.dropdownA').classList.toggle('active');
+                        }
+                    </script>
+
+                    <li><a href="{% url 'Contact' %}"><span>Contact Us</span></a></li>
+                    <li class="nav-item">
+                        <a class="login-btn" href="{% url 'login_page' %}">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+   
+   
+
+
+    <section class="flight-search">
+        <h1>Domestic Departure</h1>
+        <br>
+        <br>
+        <div class="search-bar">
+            <input type="text" id="flightNoInput" placeholder="Enter Flight No. (Optional)">
+            <select id="airlineSelect">
+                <option value="">--Select Airlines--</option>
+                <option value="BG">Biman Bangladesh Airlines</option>
+                <option value="BS">US-Bangla Airlines</option>
+                <option value="VQ">Novoair</option>
+            </select>
+            <select id="airportSelect">
+                <option value="">--Select Airport--</option>
+                <option value="DAC">Hazrat Shahjalal Intl (DAC)</option>
+                <option value="CGP">Shah Amanat Intl (CGP)</option>
+                <option value="ZYL">Osmani Intl (ZYL)</option>
+                <option value="SPD">Saidpur Airport (SPD)</option>
+                <option value="RJH">Shah Makhdum (RJH)</option>
+            </select>
+        </div>
+        <br>
+        <button class="search-btn" ><i class="fas fa-search"></i> Search</button>
+    
+        <table border="1" style="width: 100%; margin-top: 20px; text-align: center;">
+            <thead>
+                <tr>
+                    <th>Flight No.</th>
+                    <th>Airline</th>
+                    <th>Departure Airport</th>
+                    <th>Destination</th>
+                    <th>Time</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="flight-data">
+                <!-- Data will be inserted here -->
+            </tbody>
+        </table>
+    </section>
+
+    <script>
+        const flights = [
+            { flightNo: "BG101", airline: "BG", airport: "DAC", destination: "CGP", time: "10:00 AM", status: "On Time" },
+            { flightNo: "BS202", airline: "BS", airport: "CGP", destination: "DAC", time: "11:30 AM", status: "Delayed" },
+            { flightNo: "VQ303", airline: "VQ", airport: "ZYL", destination: "RJH", time: "1:00 PM", status: "Boarding" },
+            { flightNo: "BG404", airline: "BG", airport: "DAC", destination: "SPD", time: "2:45 PM", status: "Cancelled" },
+            { flightNo: "BS505", airline: "BS", airport: "RJH", destination: "CGP", time: "4:00 PM", status: "On Time" },
+            { flightNo: "VQ606", airline: "VQ", airport: "SPD", destination: "DAC", time: "6:30 PM", status: "On Time" }
+        ];
+    
+        document.querySelector('.search-btn').addEventListener('click', function () {
+            const flightNo = document.getElementById('flightNoInput').value.trim().toUpperCase();
+            const selectedAirline = document.getElementById('airlineSelect').value;
+            const selectedAirport = document.getElementById('airportSelect').value;
+    
+            const filteredFlights = flights.filter(flight => {
+                return (
+                    (flightNo === "" || flight.flightNo.includes(flightNo)) &&
+                    (selectedAirline === "" || flight.airline === selectedAirline) &&
+                    (selectedAirport === "" || flight.airport === selectedAirport)
+                );
+            });
+    
+            const tableBody = document.getElementById('flight-data');
+            tableBody.innerHTML = ""; // Clear previous results
+    
+            if (filteredFlights.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="6">No matching flights found.</td></tr>`;
+                return;
+            }
+    
+            filteredFlights.forEach(flight => {
+                const row = `<tr>
+               <td>${flight.flightNo}</td>
+               <td>${getAirlineName(flight.airline)}</td>
+               <td>${getAirportName(flight.airport)}</td>
+               <td>${getAirportName(flight.destination)}</td> <!-- destination now resolved -->
+               <td>${flight.time}</td>
+               <td>${flight.status}</td>
+               </tr>`;
+
+                tableBody.innerHTML += row;
+            });
+        });
+    
+        function getAirlineName(code) {
+            const names = { "BG": "Biman Bangladesh Airlines", "BS": "US-Bangla Airlines", "VQ": "Novoair" };
+            return names[code] || code;
+        }
+    
+        function getAirportName(code) {
+            const names = {
+                "DAC": "Hazrat Shahjalal Intl (DAC)",
+                "CGP": "Shah Amanat Intl (CGP)",
+                "ZYL": "Osmani Intl (ZYL)",
+                "SPD": "Saidpur Airport (SPD)",
+                "RJH": "Shah Makhdum (RJH)"
+            };
+            return names[code] || code;
+        }
+    </script>
+    
+    
+
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Talk to us from wherever you are</p>
+                <p>📍 P.O Box 24659</p>
+                <p>📌 Doha, Qatar</p>
+                <p>📞 (+974) 4010 6666</p>
+                <p>📧 contact-us@hamadairport.com.qa</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>More Info</h3>
+                <ul>
+                    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+                    <li><a href="{% url 'Privacy_notice' %}">Privacy Notice</a></li>
+                    <li><a href="{% url 'Contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="https:www.facebook.com">📘 Facebook</a></li>
+                    <li><a href="https://www.linkedin.com/">🔗 LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/">📸 Instagram</a></li>
+                    <li><a href="https://x.com/?lang=en&mx=2">✖ Twitter</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>@A&M Tweets</h3>
+                <p>Tweets by @A&M</p>
+                <p>&copy; Copyright 2023 by Anha & Mukta Airlines.com</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

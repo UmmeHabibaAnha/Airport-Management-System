@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Results</title>
+    <link rel="stylesheet" href="{% static 'css/search_results.css' %}">
+</head>
+<body>
+<header>
+    <h1>Available Flights</h1>
+</header>
+<nav>
+    <a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'my_bookings' %}">My Bookings</a>
+</nav>
+<div class="container">
+    {% if flights %}
+        <table>
+            <tr>
+                <th>Flight</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+            {% for flight in flights %}
+            <tr>
+                <td>{{ flight.name }}</td>
+                <td>{{ flight.origin }}</td>
+                <td>{{ flight.destination }}</td>
+                <td>{{ flight.date }}</td>
+                <td>{{ flight.time }}</td>
+                <td>{{ flight.price }}</td>
+                <td><a href="{% url 'book' flight.id %}">Book</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No flights found for your search.</p>
+    {% endif %}
+</div>
+</body>
+</html>

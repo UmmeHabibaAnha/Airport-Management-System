@@ -1,0 +1,335 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About AMA</title>
+    <link rel="stylesheet" href="{% static 'css/aboutus.css' %}">
+</head>
+<body>
+    <!-- Top Header Section -->
+    <header>
+        <nav>
+            <div class="left">
+                <ul>
+                    <li><span>Anha&Mukta's Airlines</span></li>
+                </ul>
+            </div>
+            <div class="logo">
+                <img src="{% static 'images/Airplane logo.jpg' %}" alt="Airplane">
+            </div>
+            <div class="right">
+                <ul>
+                    <li><a href="{% url 'index' %}"><span>Home</span></a></li>
+
+                    <ul class="navbar">
+                        <li class="dropdown" onclick="toggleDropdown()">
+                            <span>About Us</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown-content">
+                                <a href="{% url 'aboutus' %}">About AMA</a>
+                                <a href="{% url 'terminal' %}">Terminals</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown() {
+                            document.querySelector('.dropdown').classList.toggle('active');
+                        }
+                    </script>
+
+                    <li><a href="{% url 'flightinfo' %}"><span>Flight Info</span></a></li>
+
+                    <ul class="navbar">
+                        <li class="dropdown1" onclick="toggleDropdown1()">
+                            <span>Airport Guide</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown1-content">
+                                <a href="{% url 'guide' %}">At the airport</a>
+                                <a href="{% url 'travelguide' %}">Traveller Guide</a>
+                                <a href="{% url 'airport' %}">To/from the airport</a>
+                                <a href="{% url 'facility' %}">Facilities & Services</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown1() {
+                            document.querySelector('.dropdown1').classList.toggle('active');
+                        }
+                    </script>
+
+                    <ul class="navbar">
+                        <li class="dropdownA" onclick="toggleDropdownA()">
+                            <span>Experiences</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdownA-content">
+                                <a href="{% url 'shop' %}">Shop</a>
+                                <a href="{% url 'Dine' %}">Dine</a>
+                                <a href="{% url 'Relax' %}">Relax</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdownA() {
+                            document.querySelector('.dropdownA').classList.toggle('active');
+                        }
+                    </script>
+
+                    <li><a href="{% url 'Contact' %}"><span>Contact Us</span></a></li>
+                    <li class="nav-item">
+                        <a class="login-btn" href="{% url 'login' %}">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Header Section -->
+    <div class="header-container">
+        <h1>About AMA</h1>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <p><strong>1.</strong> Anha & Mukta Airport is the main and largest international airport of Bangladesh located at Kurmitola, 17 km from the northern city center of the capital Dhaka...</p>
+        <p><strong>2.</strong> It started functioning as the main international airport of the country from Tejgaon Airport in 1980...</p>
+        <p><strong>3.</strong> An operational hub for Biman Bangladesh Airlines, Air Astra, Novo Air, US-Bangla Airlines...</p>
+        <p><strong>4.</strong> Full Wi-Fi, business lounges, Priority Pass access, and more amenities are available...</p>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Talk to us from wherever you are</p>
+                <p>📍 P.O Box 24659</p>
+                <p>📌 Doha, Qatar</p>
+                <p>📞 (+974) 4010 6666</p>
+                <p>📧 contact-us@hamadairport.com.qa</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>More Info</h3>
+                <ul>
+                    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+                    <li><a href="{% url 'Privacy_notice' %}">Privacy Notice</a></li>
+                    <li><a href="{% url 'Contact' %}">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="https://www.facebook.com">📘 Facebook</a></li>
+                    <li><a href="https://www.linkedin.com/">🔗 LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/">📸 Instagram</a></li>
+                    <li><a href="https://x.com/?lang=en&mx=2">✖ Twitter</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>@A&M Tweets</h3>
+                <p>Tweets by @A&M</p>
+                <p>&copy; 2023 Anha & Mukta Airlines</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+
+
+
+{% comment %} <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About AMA</title>
+    <link rel="stylesheet" href="aboutus.css"> 
+</head>
+<body>
+     <!-- Top Header Section -->
+     <header>
+        <nav>
+            <div class="left">
+                <ul>
+                    <li><span>Anha&Mukta's Airlines</span></li>
+                </ul>
+
+            </div>
+            <div class="logo">
+                <img src="Airplane logo.jpg" alt="Airplane">
+            </div>
+            <div class="right">
+                <ul>
+                    <li><a href="index.html"><span>Home</a></span>
+                    </li>
+
+                    <ul class="navbar">
+                        <li class="dropdown" onclick="toggleDropdown()">
+                            <span>About Us</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown-content">
+                                <a href="aboutus.html">About AMA</a>
+                                <a href="terminal.html">Terminals</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown() {
+                            document.querySelector('.dropdown').classList.toggle('active');
+                        }
+                    </script>
+                          <li><a href="flightinfo.html"><span>Flight Info</a></span></li>
+                    <ul class="navbar">
+                        <li class="dropdown1" onclick="toggleDropdown1()">
+                            <span>Airport Guide</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdown1-content">
+                                <a href="guide.html">At the airport</a>
+                                <a href="travelguide.html">Traveller Guide</a>
+                                <a href="airport.html">To/from the airport</a>
+                                <a href="facility.html">Facilities & Services</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdown1() {
+                            document.querySelector('.dropdown1').classList.toggle('active');
+                        }
+                    </script>
+
+
+
+
+
+
+                    <ul class="navbar">
+                        <li class="dropdownA" onclick="toggleDropdownA()">
+                            <span>Experiences</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M6 9L11.2929 14.2929C11.6262 14.6262 11.7929 14.7929 12 14.7929C12.2071 14.7929 12.3738 14.6262 12.7071 14.2929L18 9"
+                                    stroke="#141B34" stroke-width="1.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <div class="dropdownA-content">
+                                <a href="shop.html">Shop</a>
+                                <a href="Dine.html">Dine</a>
+                                <a href="Relax.html">Relax</a>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <script>
+                        function toggleDropdownA() {
+                            document.querySelector('.dropdownA').classList.toggle('active');
+                        }
+                    </script>
+
+
+
+
+                    <li><a href="Contact.html"><span>Contact Us</a></span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="login-btn" href="login.html">Login</a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Header Section -->
+    <div class="header-container">
+        <h1>About AMA</h1>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <p><strong>1.</strong> Anha & Mukta Airport is the main and largest international airport of Bangladesh located at Kurmitola, 17 km from the northern city center of the capital Dhaka. The airport covers an area of 802 hectares (1,981 acres). The Civil Aviation Authority of Bangladesh (CAAB) manages and maintains the airport.</p>
+
+        <p><strong>2.</strong> It started functioning as the main international airport of the country from Tejgaon Airport in 1980. The airport was known as 'Dhaka International Airport' before being named in honor of Shah Jalal, one of Bangladesh's most revered Sufi saints. The IATA code for the airport "DAC" is derived from "Dacca", an earlier spelling of "Dhaka".</p>
+
+        <p><strong>3.</strong> Anha & Mukta Airport is the main operational hub of the national flag carrier Biman Bangladesh Airlines. Also, it is the operational hub of most of Bangladesh's private airlines, including Air Astra, Novo Air, and US-Bangla Airlines. The annual passenger handling capacity of the airport is about 18.5 million, and this passenger handling capacity is predicted by CAAB to be sufficient till 2026. In 2014, the airport handled 9.1 million passengers and 248,000 tons of cargo. At present, around 190 international flights are operated at HSIA every day. Ground handling at the airport is provided by Biman Ground Handling, a wholly owned subsidiary of Biman Bangladesh Airlines.</p>
+
+        <p><strong>4.</strong> The airport has full Wi-Fi internet coverage at all locations and all airport terminals have multiple First Class and Business Class Executive Lounges managed by five-star hotels, such as InterContinental Dhaka; Bangladeshi companies such as Eastern Bank Sky Lounge or Citibank American Express Lounge. As well as local and foreign airlines. Respected passengers traveling on First Class or Business Class air tickets as well as Economy Class passengers are entitled to free lounge access and services on the basis of Priority Pass Card, they have free access to selected lounges.</p>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Talk to us from wherever you are</p>
+                <p>📍 P.O Box 24659</p>
+                <p>📌 Doha, Qatar</p>
+                <p>📞 (+974) 4010 6666</p>
+                <p>📧 contact-us@hamadairport.com.qa</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>More Info</h3>
+                <ul>
+                    <li><a href="aboutus.html">About Us</a></li>
+                    <li><a href="Privacy_notice.html">Privacy Notice</a></li>
+                    <li><a href="Contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Connect with Us</h3>
+                <ul>
+                    <li><a href="https:www.facebook.com">📘 Facebook</a></li>
+                    <li><a href="https://www.linkedin.com/">🔗 LinkedIn</a></li>
+                    <li><a href="https://www.instagram.com/">📸 Instagram</a></li>
+                    <li><a href="https://x.com/?lang=en&mx=2">✖ Twitter</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>@A&M Tweets</h3>
+                <p>Tweets by @A&M</p>
+                <p>&copy; Copyright 2023 by Anha & Mukta Airlines.com</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html> {% endcomment %}
